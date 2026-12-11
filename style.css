@@ -1,0 +1,1389 @@
+/* =========================================
+   01. 統一雙模式色卡變數系統
+       （所有色值統一由此處色卡控管，全檔無硬編碼色值）
+   ========================================= */
+:root {
+  /* --- A. 日間馬卡龍核心色卡 --- */
+  --sky-blue: #84BFD1;                 /* 天晴粉藍：主邊框、摩天輪、次標籤 */
+  --mint-sage: #B3DDD1;                /* 薄荷鼠尾草綠：遮陽棚、山丘、外光環 */
+  --peach-cream: #F9E4D9;              /* 柔霧蜜桃奶霜：畫框底、左欄邊框 */
+  --dusty-rose: #E8A8AE;               /* 乾燥玫瑰粉：主按鈕、強調徽章 */
+  --pure-white: #FFFDFB;               /* 暖奶白：卡片與彈窗主底色 */
+  --white-crisp: #FFFFFF;              /* 純白：懸停反白文字 */
+
+  /* --- B. 關燈暖復古核心色卡 --- */
+  --night-charcoal: #313030;           /* 溫潤暖炭黑：關燈背景、夜空頂部 */
+  --night-charcoal-alt: #303030;       /* 深炭黑：彈窗副欄、輸入框底 */
+  --night-ground-deep: #282727;        /* 深夜前景剪影黑 */
+  --night-sky-mid: #3F3636;            /* 暖褐夜空中層 */
+  --night-sky-horizon: #5A3936;        /* 暖磚紅夜空地平線 */
+  --night-card-bg: #3B3837;            /* 關燈卡片主底色 */
+  --night-panel-about: #45403F;        /* 關燈左欄底色 */
+  --night-panel-rules: #423E3D;        /* 關燈右欄底色 */
+  --night-brick: #AE3737;              /* 復古磚紅：主邊框、按鈕漸層起點 */
+  --night-brick-border: #B03737;       /* 磚紅面板邊框 */
+  --night-coral: #E54932;              /* 珊瑚暖紅：避雷強調、按鈕漸層終點 */
+  --night-amber: #F9C36E;              /* 溫暖蛋黃：月光、星點、須知強調 */
+  --night-salmon: #E6AFA0;             /* 鮭魚粉：副標題、氣球裝飾 */
+  --night-cream: #FCEFD5;              /* 奶油米白：畫框底、摩天輪骨架 */
+  --night-cream-alt: #FCE8DE;          /* 柔奶油粉：藍色標籤夜間文字 */
+  --night-text-light: #FBF2ED;         /* 關燈主文字亮米白 */
+
+  /* --- C. 延伸輔助色階 --- */
+  --dark-slate: #4E4A49;               /* 日間深暖灰主文字 */
+  --soft-slate: #6A6462;               /* 日間柔霧灰副文字 */
+  --rose-gradient-end: #DF949B;        /* 日間按鈕漸層終點玫瑰粉 */
+  --mint-hill-deep: #9ACBC0;           /* 日間遠山漸層深薄荷 */
+  --peach-hill-deep: #F0D2C3;          /* 日間近山漸層深蜜桃 */
+
+  --panel-about-bg: #FCF5F1;           /* 日間左欄米白底 */
+  --panel-about-border: var(--peach-cream);
+  --panel-rules-bg: #F3FAF8;           /* 日間右欄淡薄荷底 */
+  --panel-rules-border: var(--mint-sage);
+
+  --pill-about-bg: var(--dusty-rose);
+  --pill-about-text: var(--pure-white);
+  --pill-rules-bg: var(--sky-blue);
+  --pill-rules-text: var(--pure-white);
+
+  --heading-accent: #5C95A6;           /* 日間小標青藍色 */
+  --avoid-accent: #C9767F;             /* 日間避雷標題深玫瑰紅 */
+  --bullet-mint: #76B4A3;              /* 日間須知符號綠 */
+  --bullet-pink: var(--dusty-rose);
+
+  /* --- D. 語意化界面映射變數（日間預設） --- */
+  --bg-page: var(--pure-white);
+  --card-surface: var(--pure-white);
+  --card-border: var(--sky-blue);
+  --card-ring-inner: var(--pure-white);
+  --card-ring-outer: var(--mint-sage);
+
+  --awning-a: var(--sky-blue);
+  --awning-b: var(--mint-sage);
+  --awning-trim: var(--peach-cream);
+
+  --star-1: var(--sky-blue);
+  --star-2: var(--dusty-rose);
+  --star-3: var(--mint-sage);
+
+  --hero-frame-bg: var(--peach-cream);
+  --hero-frame-border: var(--sky-blue);
+  --credit-border: var(--dusty-rose);
+
+  --modal-surface: var(--pure-white);
+  --modal-subbar: #FCF7F4;
+  --input-bg: var(--pure-white);
+
+  /* --- E. 半透明光暈與遮罩色卡 --- */
+  --alpha-white-92: rgba(255, 253, 251, 0.92);
+  --alpha-white-36: rgba(255, 255, 255, 0.36);
+  --alpha-white-24: rgba(255, 255, 255, 0.24);
+  --alpha-white-0: rgba(255, 255, 255, 0);
+
+  --alpha-sky-55: rgba(132, 191, 209, 0.55);
+  --alpha-sky-50: rgba(132, 191, 209, 0.50);
+  --alpha-sky-48: rgba(132, 191, 209, 0.48);
+  --alpha-sky-45: rgba(132, 191, 209, 0.45);
+  --alpha-sky-26: rgba(132, 191, 209, 0.26);
+  --alpha-sky-24: rgba(132, 191, 209, 0.24);
+  --alpha-sky-22: rgba(132, 191, 209, 0.22);
+  --alpha-sky-20: rgba(132, 191, 209, 0.20);
+  --alpha-sky-16: rgba(132, 191, 209, 0.16);
+
+  --alpha-mint-90: rgba(179, 221, 209, 0.90);
+  --alpha-mint-65: rgba(179, 221, 209, 0.65);
+  --alpha-mint-55: rgba(179, 221, 209, 0.55);
+  --alpha-mint-28: rgba(179, 221, 209, 0.28);
+
+  --alpha-peach-65: rgba(249, 229, 218, 0.65);
+  --alpha-peach-55: rgba(249, 228, 217, 0.55);
+  --alpha-peach-42: rgba(249, 228, 217, 0.42);
+
+  --alpha-rose-75: rgba(232, 168, 174, 0.75);
+  --alpha-rose-55: rgba(232, 168, 174, 0.55);
+  --alpha-rose-36: rgba(232, 168, 174, 0.36);
+  --alpha-rose-28: rgba(232, 168, 174, 0.28);
+  --alpha-rose-26: rgba(232, 168, 174, 0.26);
+  --alpha-rose-22: rgba(232, 168, 174, 0.22);
+  --alpha-rose-14: rgba(232, 168, 174, 0.14);
+
+  --alpha-slate-16: rgba(58, 71, 80, 0.16);
+  --alpha-slate-14: rgba(58, 71, 80, 0.14);
+
+  --alpha-night-brick-45: rgba(174, 55, 55, 0.45);
+  --alpha-night-brick-42: rgba(174, 55, 55, 0.42);
+  --alpha-night-brick-36: rgba(174, 55, 55, 0.36);
+  --alpha-night-brick-32: rgba(174, 55, 55, 0.32);
+  --alpha-night-brick-30: rgba(174, 55, 55, 0.30);
+  --alpha-night-brick-26: rgba(174, 55, 55, 0.26);
+
+  --alpha-night-amber-85: rgba(249, 195, 110, 0.85);
+  --alpha-night-amber-65: rgba(249, 195, 110, 0.65);
+  --alpha-night-amber-58: rgba(249, 195, 110, 0.58);
+  --alpha-night-amber-50: rgba(249, 195, 110, 0.50);
+  --alpha-night-amber-48: rgba(249, 195, 110, 0.48);
+  --alpha-night-amber-45: rgba(249, 195, 110, 0.45);
+  --alpha-night-amber-42: rgba(249, 195, 110, 0.42);
+  --alpha-night-amber-35: rgba(249, 195, 110, 0.35);
+  --alpha-night-amber-32: rgba(249, 195, 110, 0.32);
+  --alpha-night-amber-28: rgba(249, 195, 110, 0.28);
+  --alpha-night-amber-22: rgba(249, 195, 110, 0.22);
+  --alpha-night-amber-16: rgba(249, 195, 110, 0.16);
+
+  --alpha-night-salmon-24: rgba(230, 175, 160, 0.24);
+  --alpha-charcoal-95: rgba(49, 48, 48, 0.95);
+  --alpha-charcoal-92: rgba(49, 48, 48, 0.92);
+  --alpha-charcoal-62: rgba(49, 48, 48, 0.62);
+  --alpha-charcoal-52: rgba(48, 48, 48, 0.52);
+  --alpha-charcoal-42: rgba(49, 48, 48, 0.42);
+  --alpha-black-34: rgba(0, 0, 0, 0.34);
+
+  /* 動態背景與陰影組合 */
+  --bg-radial-1: var(--alpha-sky-22);
+  --bg-radial-2: var(--alpha-peach-42);
+  --bg-dot: var(--alpha-sky-26);
+  --card-shadow:
+    0 18px 36px var(--alpha-sky-20),
+    0 4px 12px var(--alpha-rose-14);
+  --credit-bg: var(--alpha-white-92);
+  --modal-row-hover: var(--alpha-peach-55);
+}
+
+/* =========================================
+   02. 關燈模式（Lights-Off Mode）色卡覆寫
+   ========================================= */
+body.lights-off {
+  --bg-page: var(--night-charcoal);
+  --bg-radial-1: var(--alpha-night-brick-26);
+  --bg-radial-2: var(--alpha-night-amber-16);
+  --bg-dot: var(--alpha-night-amber-22);
+
+  --dark-slate: var(--night-text-light);
+  --soft-slate: var(--night-salmon);
+
+  --card-surface: var(--night-card-bg);
+  --card-border: var(--night-brick);
+  --card-ring-inner: var(--night-cream);
+  --card-ring-outer: var(--night-amber);
+  --card-shadow:
+    0 0 28px var(--alpha-night-brick-32),
+    0 20px 40px var(--alpha-charcoal-52);
+
+  --awning-a: var(--night-brick);
+  --awning-b: var(--night-amber);
+  --awning-trim: var(--night-cream);
+
+  --star-1: var(--night-coral);
+  --star-2: var(--night-amber);
+  --star-3: var(--night-salmon);
+
+  --panel-about-bg: var(--night-panel-about);
+  --panel-about-border: var(--night-brick-border);
+  --panel-rules-bg: var(--night-panel-rules);
+  --panel-rules-border: var(--night-amber);
+
+  --pill-about-bg: var(--night-brick);
+  --pill-about-text: var(--night-text-light);
+  --pill-rules-bg: var(--night-amber);
+  --pill-rules-text: var(--night-charcoal);
+
+  --heading-accent: var(--night-amber);
+  --avoid-accent: var(--night-coral);
+  --bullet-mint: var(--night-amber);
+  --bullet-pink: var(--night-coral);
+
+  --hero-frame-bg: var(--night-cream);
+  --hero-frame-border: var(--night-brick);
+  --credit-bg: var(--alpha-charcoal-92);
+  --credit-border: var(--night-amber);
+
+  --modal-surface: var(--night-card-bg);
+  --modal-subbar: var(--night-charcoal-alt);
+  --modal-row-hover: var(--alpha-night-brick-26);
+  --input-bg: var(--night-charcoal-alt);
+}
+
+/* =========================================
+   03. 全域重置與頁面背景
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--dark-slate);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 14px;
+  position: relative;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 20%, var(--bg-radial-1) 0%, transparent 46%),
+    radial-gradient(circle at 85% 80%, var(--bg-radial-2) 0%, transparent 46%),
+    radial-gradient(var(--bg-dot) 1.5px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* =========================================
+   04. 熱氣球巡遊按鈕（進場飄過＋右上角日夜開關）
+   ========================================= */
+.parade-balloon-wrap {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 64px;
+  height: 80px;
+  z-index: 25;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 8px 14px var(--alpha-slate-16));
+  animation:
+    balloonParadeEntry 5.0s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    balloonIdleBob 4.4s ease-in-out 5.0s infinite;
+  transition: filter 0.4s ease, transform 0.2s ease;
+}
+
+body.lights-off .parade-balloon-wrap {
+  filter: drop-shadow(0 8px 18px var(--alpha-night-brick-45));
+}
+
+.parade-balloon-wrap:hover {
+  filter: drop-shadow(0 10px 18px var(--alpha-rose-55));
+}
+
+body.lights-off .parade-balloon-wrap:hover {
+  filter: drop-shadow(0 10px 22px var(--alpha-night-amber-58));
+}
+
+.parade-balloon-inner {
+  position: relative;
+  width: 62px;
+  height: 78px;
+  transform-origin: center bottom;
+}
+
+.parade-balloon-inner.bouncing {
+  animation: balloonSwayHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.balloon-night-svg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.balloon-day-svg {
+  transition: opacity 0.5s ease;
+}
+
+body.lights-off .balloon-day-svg { opacity: 0; }
+body.lights-off .balloon-night-svg { opacity: 1; }
+
+@keyframes balloonParadeEntry {
+  0% {
+    transform: translate(calc(-100vw + 30px), 26px) rotate(-9deg) scale(0.9);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  45% { transform: translate(-48vw, -10px) rotate(6deg) scale(1.04); }
+  78% { transform: translate(-14vw, 8px) rotate(-4deg) scale(1); }
+  100% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes balloonIdleBob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2.2deg); }
+}
+
+@keyframes balloonSwayHop {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.12, 0.92) rotate(-8deg) translateY(3px); }
+  55% { transform: scale(0.95, 1.08) rotate(7deg) translateY(-11px); }
+  80% { transform: scale(1.02, 0.98) rotate(-3deg) translateY(-3px); }
+  100% { transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+/* =========================================
+   05. 背景動態幾何裝飾（摩天輪、雲朵、星點）
+   ========================================= */
+.ferris-wheel-bg {
+  position: fixed;
+  right: -110px;
+  bottom: -110px;
+  width: 420px;
+  height: 420px;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+  animation: spinWheel 68s linear infinite;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.ferris-wheel-bg-left {
+  position: fixed;
+  left: -120px;
+  top: -90px;
+  width: 320px;
+  height: 320px;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+  animation: spinWheel 82s linear infinite reverse;
+  transition: opacity 0.5s ease;
+}
+
+body.lights-off .ferris-wheel-bg {
+  opacity: 0.28;
+  filter: sepia(0.75) hue-rotate(-38deg) saturate(2.8) brightness(0.95) drop-shadow(0 0 12px var(--alpha-night-amber-32));
+}
+
+body.lights-off .ferris-wheel-bg-left {
+  opacity: 0.22;
+  filter: sepia(0.85) hue-rotate(-15deg) saturate(2.5) brightness(0.95);
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.floating-cloud {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  animation: floatCloud 11s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+
+.cloud-left {
+  top: 8%;
+  left: 6%;
+  width: 88px;
+  height: 42px;
+}
+
+.cloud-right {
+  top: 15%;
+  right: 7%;
+  width: 76px;
+  height: 36px;
+  animation-delay: 3.2s;
+}
+
+body.lights-off .floating-cloud {
+  opacity: 0.08;
+}
+
+@keyframes floatCloud {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-7px) translateX(6px); }
+}
+
+.pastel-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkleSparkle 4.4s ease-in-out infinite;
+  transition: filter 0.5s ease;
+}
+
+.sparkle-1 { top: 22%; left: 10%; width: 18px; height: 18px; }
+.sparkle-2 { bottom: 16%; left: 12%; width: 16px; height: 16px; animation-delay: 1.5s; }
+.sparkle-3 { top: 11%; right: 15%; width: 15px; height: 15px; animation-delay: 2.6s; }
+
+body.lights-off .pastel-sparkle {
+  filter: sepia(0.85) hue-rotate(-15deg) saturate(3) drop-shadow(0 0 6px var(--alpha-night-amber-65));
+}
+
+@keyframes twinkleSparkle {
+  0%, 100% { transform: scale(0.86); opacity: 0.48; }
+  50% { transform: scale(1.16); opacity: 0.95; }
+}
+
+/* =========================================
+   06. 主遊樂園卡片外框、12等分波浪遮陽棚與票根飾條
+   ========================================= */
+.park-card {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--card-surface);
+  border: 3px solid var(--card-border);
+  border-radius: 26px;
+  box-shadow:
+    0 0 0 5px var(--card-ring-inner),
+    0 0 0 8px var(--card-ring-outer),
+    var(--card-shadow);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.park-awning-wrap {
+  width: 100%;
+  background-color: var(--card-surface);
+  line-height: 0;
+  transition: background-color 0.5s ease;
+}
+
+.park-awning-svg {
+  width: 100%;
+  height: 28px;
+  display: block;
+}
+
+.awning-stripe-a {
+  fill: var(--awning-a);
+  transition: fill 0.5s ease;
+}
+
+.awning-stripe-b {
+  fill: var(--awning-b);
+  transition: fill 0.5s ease;
+}
+
+.awning-trim {
+  stroke: var(--awning-trim);
+  transition: stroke 0.5s ease;
+}
+
+.ticket-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 26px 4px;
+}
+
+.ticket-strip-line {
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dashed var(--alpha-sky-55);
+  transition: border-color 0.5s ease;
+}
+
+body.lights-off .ticket-strip-line {
+  border-top-color: var(--alpha-night-amber-50);
+}
+
+.secret-star-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+.secret-star-trigger:hover {
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 6px var(--alpha-rose-75));
+}
+
+body.lights-off .secret-star-trigger:hover {
+  filter: drop-shadow(0 0 8px var(--alpha-night-amber-85));
+}
+
+.secret-star-trigger:active {
+  transform: scale(0.92) rotate(25deg);
+}
+
+.strip-star-1 { color: var(--star-1); transition: color 0.5s ease; }
+.strip-star-2 { color: var(--star-2); transition: color 0.5s ease; }
+.strip-star-3 { color: var(--star-3); transition: color 0.5s ease; }
+
+.card-body {
+  padding: 6px 26px 18px;
+}
+
+/* =========================================
+   07. 首頁 16:9 寬螢幕紀念照畫框（日夜雙圖層無縫交叉淡入）
+   ========================================= */
+.hero-frame-wrapper {
+  background-color: var(--hero-frame-bg);
+  border: 2.5px solid var(--hero-frame-border);
+  border-radius: 18px;
+  padding: 7px;
+  margin-bottom: 13px;
+  box-shadow: 0 6px 14px var(--alpha-sky-16);
+  position: relative;
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body.lights-off .hero-frame-wrapper {
+  box-shadow: 0 6px 20px var(--alpha-night-brick-30);
+}
+
+.hero-aspect-16-9 {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--mint-sage);
+  border: 2px solid var(--pure-white);
+  transition: border-color 0.5s ease, background-color 0.5s ease;
+}
+
+body.lights-off .hero-aspect-16-9 {
+  border-color: var(--night-charcoal);
+  background-color: var(--night-charcoal);
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hero-layer svg,
+.hero-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-day-layer {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero-night-layer {
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+body.lights-off .hero-day-layer {
+  opacity: 0;
+}
+
+body.lights-off .hero-night-layer {
+  opacity: 1;
+}
+
+.hero-frame-wrapper:hover .hero-layer {
+  transform: scale(1.02);
+}
+
+/* 右下角繪師標註膠囊 */
+.artist-credit-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: var(--credit-bg);
+  color: var(--dark-slate);
+  border: 1.5px solid var(--credit-border);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 3px 8px var(--alpha-slate-14);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+.credit-lantern-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--dusty-rose);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+body.lights-off .credit-lantern-dot {
+  background-color: var(--night-coral);
+  box-shadow: 0 0 6px var(--night-amber);
+}
+
+/* =========================================
+   08. 單一全幅修長票券按鈕列（「✦ 坑單 →」）
+   ========================================= */
+.single-ticket-row {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.fastpass-btn {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--dusty-rose) 0%, var(--rose-gradient-end) 100%);
+  color: var(--pure-white);
+  border: 1.5px solid var(--pure-white);
+  border-radius: 999px;
+  padding: 4px 22px;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1.5px var(--dusty-rose),
+    0 3px 9px var(--alpha-rose-36);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+  overflow: hidden;
+}
+
+body.lights-off .fastpass-btn {
+  background: linear-gradient(135deg, var(--night-brick) 0%, var(--night-coral) 100%);
+  color: var(--night-text-light);
+  border-color: var(--night-amber);
+  box-shadow:
+    0 0 0 1.5px var(--night-brick),
+    0 4px 16px var(--alpha-night-brick-42);
+}
+
+
+/* 懸停微光澤掃過特效 */
+.ticket-sheen {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    var(--alpha-white-0) 0%,
+    var(--alpha-white-36) 50%,
+    var(--alpha-white-0) 100%
+  );
+  transition: left 0.58s ease;
+  pointer-events: none;
+}
+
+.fastpass-btn:hover .ticket-sheen {
+  left: 145%;
+}
+
+.ticket-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ticket-sub-code {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  opacity: 0.94;
+  padding: 1.5px 9px;
+  border-radius: 999px;
+  background-color: var(--alpha-white-24);
+  transition: background-color 0.45s ease;
+}
+
+body.lights-off .ticket-sub-code {
+  background-color: var(--alpha-charcoal-42);
+  color: var(--night-cream);
+}
+
+.ticket-arrow {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.fastpass-btn:hover .ticket-arrow {
+  transform: translateX(4px);
+}
+
+.fastpass-btn:hover {
+  transform: translateY(-1px);
+}
+
+.fastpass-btn:active {
+  transform: translateY(0.5px);
+}
+
+.btn-star {
+  display: inline-block;
+  font-size: 0.8rem;
+  transition: transform 0.35s ease;
+}
+
+.fastpass-btn:hover .btn-star {
+  transform: rotate(90deg);
+}
+
+/* =========================================
+   09. 雙欄資訊卡片（左欄：關於我 / 右欄：交友須知）
+   ========================================= */
+.info-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 13px;
+}
+
+.pastel-panel {
+  background-color: var(--panel-about-bg);
+  border: 2px solid var(--panel-about-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  allign-items: center;
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.pastel-panel.rules-panel {
+  background-color: var(--panel-rules-bg);
+  border-color: var(--panel-rules-border);
+  justify-content: flex-start;
+}
+
+.section-pill {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 9px auto;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--pill-about-bg);
+  color: var(--pill-about-text);
+  border-radius: 999px;
+  padding: 2.5px 12px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  margin-bottom: 9px;
+  align-self: center;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.rules-panel .section-pill {
+  background-color: var(--pill-rules-bg);
+  color: var(--pill-rules-text);
+}
+
+.about-copy {
+  font-size: 0.83rem;
+  line-height: 1.72;
+  color: var(--dark-slate);
+  font-weight: 500;
+  transition: color 0.5s ease;
+}
+
+.about-hello {
+  font-weight: 900;
+  color: var(--heading-accent);
+  margin-bottom: 5px;
+  transition: color 0.5s ease;
+}
+
+.habit-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.habit-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--alpha-sky-16);
+  color: var(--heading-accent);
+  border: 1px solid var(--alpha-sky-48);
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+body.lights-off .habit-tag {
+  background-color: var(--alpha-night-amber-16);
+  color: var(--night-cream);
+  border-color: var(--alpha-night-amber-48);
+}
+
+.personal-note-plain {
+  border-top: 1px dashed var(--alpha-mint-90);
+  padding-top: 9px;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--soft-slate);
+  font-weight: 500;
+  transition: color 0.5s ease, border-color 0.5s ease;
+}
+
+body.lights-off .personal-note-plain {
+  border-top-color: var(--alpha-night-amber-45);
+}
+
+.rules-copy {
+  font-size: 0.79rem;
+  line-height: 1.54;
+  color: var(--dark-slate);
+  font-weight: 500;
+  transition: color 0.5s ease;
+}
+
+.sub-rule-heading {
+  font-weight: 900;
+  font-size: 0.81rem;
+  color: var(--heading-accent);
+  margin-bottom: 3.5px;
+  transition: color 0.5s ease;
+}
+
+.sub-rule-heading.avoid {
+  color: var(--avoid-accent);
+  margin-top: 7px;
+}
+
+.rule-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 2.5px;
+}
+
+.rule-bullet {
+  font-size: 0.7rem;
+  font-weight: 900;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.rule-bullet.mint { color: var(--bullet-mint); }
+.rule-bullet.pink { color: var(--bullet-pink); }
+
+/* =========================================
+   10. 極簡遊樂園三圓點頁尾
+   ========================================= */
+.park-footer-divider {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--alpha-sky-45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: border-color 0.5s ease;
+}
+
+body.lights-off .park-footer-divider {
+  border-top-color: var(--alpha-night-amber-45);
+}
+
+.secret-dots-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.secret-dots-trigger:hover {
+  transform: scale(1.2);
+}
+
+.secret-dots-trigger:active {
+  transform: scale(0.92);
+}
+
+.footer-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.footer-dot.dot-1 { background-color: var(--sky-blue); }
+.footer-dot.dot-2 { background-color: var(--mint-sage); }
+.footer-dot.dot-3 { background-color: var(--dusty-rose); }
+
+body.lights-off .footer-dot.dot-1 {
+  background-color: var(--night-brick);
+  box-shadow: 0 0 6px var(--night-brick);
+}
+body.lights-off .footer-dot.dot-2 {
+  background-color: var(--night-amber);
+  box-shadow: 0 0 6px var(--night-amber);
+}
+body.lights-off .footer-dot.dot-3 {
+  background-color: var(--night-salmon);
+  box-shadow: 0 0 6px var(--night-salmon);
+}
+
+/* =========================================
+   11. 彈窗：「坑單」導覽手冊（日夜自適應＋搜尋＋分類篩選）
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--alpha-charcoal-62);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.park-guidebook {
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  background-color: var(--modal-surface);
+  border: 2.5px solid var(--card-border);
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 4px var(--card-ring-inner),
+    0 20px 42px var(--alpha-black-34);
+  overflow: hidden;
+  transform: scale(0.95) translateY(12px);
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.45s ease, border-color 0.45s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-overlay.active .park-guidebook {
+  transform: scale(1) translateY(0);
+}
+
+.guidebook-header {
+  background: linear-gradient(135deg, var(--alpha-rose-28) 0%, var(--alpha-peach-65) 100%);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--dusty-rose);
+  flex-shrink: 0;
+}
+
+body.lights-off .guidebook-header {
+  background: linear-gradient(135deg, var(--alpha-night-brick-42) 0%, var(--alpha-charcoal-95) 100%);
+  border-bottom-color: var(--night-brick);
+}
+
+.guidebook-kicker {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: var(--soft-slate);
+  display: block;
+  margin-bottom: 1px;
+}
+
+.guidebook-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--dark-slate);
+}
+
+.guidebook-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--input-bg);
+  color: var(--dark-slate);
+  border: 1.5px solid var(--dusty-rose);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+body.lights-off .guidebook-close {
+  border-color: var(--night-amber);
+  color: var(--night-cream);
+}
+
+.guidebook-close:hover {
+  background-color: var(--dusty-rose);
+  color: var(--white-crisp);
+  transform: rotate(90deg);
+}
+
+body.lights-off .guidebook-close:hover {
+  background-color: var(--night-brick);
+  border-color: var(--night-brick);
+}
+
+.guidebook-searchbar {
+  background-color: var(--modal-subbar);
+  padding: 10px 22px;
+  border-bottom: 1.5px dashed var(--alpha-mint-55);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+body.lights-off .guidebook-searchbar {
+  border-bottom-color: var(--alpha-night-amber-35);
+}
+
+.search-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-hint-text {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--soft-slate);
+  white-space: nowrap;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 260px;
+}
+
+.search-field {
+  width: 100%;
+  padding: 5.5px 14px 5.5px 30px;
+  border: 1.5px solid var(--card-border);
+  border-radius: 999px;
+  background-color: var(--input-bg);
+  color: var(--dark-slate);
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 0.79rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-field:focus {
+  border-color: var(--dusty-rose);
+  box-shadow: 0 0 0 3px var(--alpha-rose-22);
+}
+
+body.lights-off .search-field:focus {
+  border-color: var(--night-amber);
+  box-shadow: 0 0 0 3px var(--alpha-night-amber-28);
+}
+
+.search-emoji {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.74rem;
+  pointer-events: none;
+}
+
+/* 分類篩選膠囊列 */
+.filter-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  background-color: var(--input-bg);
+  color: var(--soft-slate);
+  border: 1.5px solid var(--alpha-sky-50);
+  border-radius: 999px;
+  padding: 2.5px 11px;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--dusty-rose);
+  color: var(--dark-slate);
+}
+
+.filter-chip.active {
+  background-color: var(--dusty-rose);
+  border-color: var(--dusty-rose);
+  color: var(--white-crisp);
+}
+
+body.lights-off .filter-chip {
+  border-color: var(--alpha-night-amber-42);
+  color: var(--night-salmon);
+}
+
+body.lights-off .filter-chip:hover {
+  border-color: var(--night-amber);
+  color: var(--night-text-light);
+}
+
+body.lights-off .filter-chip.active {
+  background-color: var(--night-brick);
+  border-color: var(--night-amber);
+  color: var(--night-text-light);
+}
+
+.tickets-stage {
+  padding: 8px 22px;
+  min-height: 460px;
+  background-color: var(--modal-surface);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.works-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.work-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 8px;
+  border-bottom: 1.5px dashed var(--alpha-mint-65);
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+body.lights-off .work-row {
+  border-bottom-color: var(--alpha-night-amber-28);
+}
+
+.work-row:last-child {
+  border-bottom: none;
+}
+
+.work-row:hover {
+  background-color: var(--modal-row-hover);
+}
+
+.work-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.work-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark-slate);
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
+
+.work-note {
+  font-size: 0.78rem;
+  color: var(--soft-slate);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 作品分類標籤（薄荷綠 / 粉紅 / 天藍，含夜間變體） */
+.work-badge {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--dark-slate);
+  background-color: var(--alpha-mint-28);
+  border: 1px solid var(--mint-sage);
+}
+
+.work-badge.pink-tag {
+  background-color: var(--alpha-rose-26);
+  border-color: var(--dusty-rose);
+}
+
+.work-badge.blue-tag {
+  background-color: var(--alpha-sky-24);
+  border-color: var(--sky-blue);
+}
+
+body.lights-off .work-badge {
+  background-color: var(--alpha-night-amber-22);
+  border-color: var(--night-amber);
+  color: var(--night-cream);
+}
+
+body.lights-off .work-badge.pink-tag {
+  background-color: var(--alpha-night-brick-36);
+  border-color: var(--night-coral);
+  color: var(--night-text-light);
+}
+
+body.lights-off .work-badge.blue-tag {
+  background-color: var(--alpha-night-salmon-24);
+  border-color: var(--night-salmon);
+  color: var(--night-cream-alt);
+}
+
+.empty-notice {
+  text-align: center;
+  padding: 80px 12px;
+  color: var(--soft-slate);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.guidebook-footer {
+  background-color: var(--modal-subbar);
+  border-top: 1.5px solid var(--alpha-mint-55);
+  padding: 10px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dark-slate);
+  flex-shrink: 0;
+}
+
+body.lights-off .guidebook-footer {
+  border-top-color: var(--alpha-night-amber-35);
+}
+
+.nav-page-btn {
+  background-color: var(--input-bg);
+  color: var(--dark-slate);
+  border: 1.5px solid var(--card-border);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nav-page-btn:hover:not(:disabled) {
+  background-color: var(--sky-blue);
+  color: var(--white-crisp);
+}
+
+body.lights-off .nav-page-btn:hover:not(:disabled) {
+  background-color: var(--night-brick);
+  border-color: var(--night-brick);
+  color: var(--night-text-light);
+}
+
+.nav-page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* 點擊按鈕噴發的粉彩 / 暖復古粒子特效 */
+.pastel-confetti {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  z-index: 10000;
+  border-radius: 50%;
+}
+
+/* =========================================
+   12. RWD 手機版響應式微調（螢幕寬度 <= 640px）
+   ========================================= */
+@media (max-width: 640px) {
+  body {
+    padding: 12px 10px;
+  }
+  .parade-balloon-wrap {
+    top: 10px;
+    right: 12px;
+    width: 52px;
+    height: 64px;
+  }
+  .parade-balloon-inner {
+    width: 50px;
+    height: 62px;
+  }
+  .ticket-header-strip {
+    padding: 8px 16px 4px;
+  }
+  .card-body {
+    padding: 6px 16px 16px;
+  }
+  .artist-credit-pill {
+    bottom: 8px;
+    right: 8px;
+    padding: 2.5px 9px;
+    font-size: 0.68rem;
+  }
+  .fastpass-btn {
+    height: 34px;
+    padding: 4px 16px;
+    font-size: 0.82rem;
+  }
+  .info-columns {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .search-top-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-wrapper {
+    max-width: 100%;
+  }
+  .work-note {
+    white-space: normal;
+  }
+  .tickets-stage {
+    padding: 8px 14px;
+    min-height: 300px;
+  }
+}

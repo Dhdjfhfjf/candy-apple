@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>りんご飴</title>
+  <!-- 引入 Google Fonts：圓潤英文標題字體 Fredoka 與日系圓體 Zen Maru Gothic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- 連結外部 CSS 樣式表（直接沿用上一版的 style.css 即可） -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================
+       區塊 1：右上角熱氣球巡遊按鈕（進場飄過＋點擊切換日夜關燈模式）
+       ========================================= -->
+  <button type="button" class="parade-balloon-wrap" id="paradeBalloon" data-lights-egg aria-label="切換日夜關燈模式">
+    <div class="parade-balloon-inner" id="paradeBalloonInner">
+      <!-- 日間版：馬卡龍四色熱氣球 -->
+      <svg class="balloon-day-svg" viewBox="0 0 80 100" fill="none" aria-hidden="true">
+        <path d="M40 6 C18 6 10 24 10 40 C10 56 26 66 31 73 L49 73 C54 66 70 56 70 40 C70 24 62 6 40 6 Z" fill="var(--peach-cream)" stroke="var(--pure-white)" stroke-width="2.5" />
+        <path d="M40 6 C26 6 21 24 21 40 C21 56 30 66 34 73 L46 73 C50 66 59 56 59 40 C59 24 54 6 40 6 Z" fill="var(--dusty-rose)" />
+        <path d="M40 6 C33 6 31 24 31 40 C31 56 36 66 38 73 L42 73 C44 66 49 56 49 40 C49 24 47 6 40 6 Z" fill="var(--sky-blue)" />
+        <path d="M40 6 C18 6 10 24 10 40 C10 56 26 66 31 73 L49 73 C54 66 70 56 70 40 C70 24 62 6 40 6 Z" stroke="var(--sky-blue)" stroke-width="2" />
+        <path d="M12 42 Q26 48 40 42 Q54 48 68 42" stroke="var(--pure-white)" stroke-width="2.2" stroke-linecap="round" />
+        <line x1="33" y1="73" x2="35" y2="83" stroke="var(--sky-blue)" stroke-width="1.8" />
+        <line x1="47" y1="73" x2="45" y2="83" stroke="var(--sky-blue)" stroke-width="1.8" />
+        <rect x="32" y="83" width="16" height="11" rx="3.5" fill="var(--mint-sage)" stroke="var(--pure-white)" stroke-width="1.8" />
+      </svg>
+
+      <!-- 關燈版：暖炭黑 × 復古磚紅 × 暖蛋黃熱氣球 -->
+      <svg class="balloon-night-svg" viewBox="0 0 80 100" fill="none" aria-hidden="true">
+        <path d="M40 6 C18 6 10 24 10 40 C10 56 26 66 31 73 L49 73 C54 66 70 56 70 40 C70 24 62 6 40 6 Z" fill="var(--night-charcoal)" stroke="var(--night-amber)" stroke-width="2.5" />
+        <path d="M40 6 C26 6 21 24 21 40 C21 56 30 66 34 73 L46 73 C50 66 59 56 59 40 C59 24 54 6 40 6 Z" fill="var(--night-brick)" />
+        <path d="M40 6 C33 6 31 24 31 40 C31 56 36 66 38 73 L42 73 C44 66 49 56 49 40 C49 24 47 6 40 6 Z" fill="var(--night-amber)" />
+        <path d="M12 42 Q26 48 40 42 Q54 48 68 42" stroke="var(--night-cream)" stroke-width="2" stroke-linecap="round" />
+        <line x1="33" y1="73" x2="35" y2="83" stroke="var(--night-amber)" stroke-width="1.8" />
+        <line x1="47" y1="73" x2="45" y2="83" stroke="var(--night-amber)" stroke-width="1.8" />
+        <rect x="32" y="83" width="16" height="11" rx="3.5" fill="var(--night-coral)" stroke="var(--night-cream)" stroke-width="1.6" />
+      </svg>
+    </div>
+  </button>
+
+  <!-- =========================================
+       區塊 2：背景動態幾何裝飾（摩天輪、漂浮軟雲、星點）
+       ========================================= -->
+  <!-- 右下角：輕盈幾何主摩天輪 -->
+  <svg class="ferris-wheel-bg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+    <circle cx="120" cy="120" r="96" stroke="var(--sky-blue)" stroke-width="2" />
+    <circle cx="120" cy="120" r="76" stroke="var(--mint-sage)" stroke-width="1.5" stroke-dasharray="6 6" />
+    <circle cx="120" cy="120" r="22" stroke="var(--sky-blue)" stroke-width="1.5" fill="var(--peach-cream)" />
+    <circle cx="120" cy="120" r="8" fill="var(--dusty-rose)" />
+    <g stroke="var(--sky-blue)" stroke-width="1.4" stroke-linecap="round">
+      <line x1="120" y1="24" x2="120" y2="216" />
+      <line x1="24" y1="120" x2="216" y2="120" />
+      <line x1="52.1" y1="52.1" x2="187.9" y2="187.9" />
+      <line x1="187.9" y1="52.1" x2="52.1" y2="187.9" />
+    </g>
+    <circle cx="120" cy="24" r="6.5" fill="var(--dusty-rose)" stroke="var(--pure-white)" stroke-width="1.5" />
+    <circle cx="120" cy="216" r="6.5" fill="var(--dusty-rose)" stroke="var(--pure-white)" stroke-width="1.5" />
+    <circle cx="24" cy="120" r="6.5" fill="var(--mint-sage)" stroke="var(--pure-white)" stroke-width="1.5" />
+    <circle cx="216" cy="120" r="6.5" fill="var(--mint-sage)" stroke="var(--pure-white)" stroke-width="1.5" />
+    <circle cx="52.1" cy="52.1" r="6.5" fill="var(--sky-blue)" stroke="var(--pure-white)" stroke-width="1.5" />
+    <circle cx="187.9" cy="187.9" r="6.5" fill="var(--sky-blue)" stroke="var(--pure-white)" stroke-width="1.5" />
+    <circle cx="187.9" cy="52.1" r="6.5" fill="var(--peach-cream)" stroke="var(--sky-blue)" stroke-width="1.5" />
+    <circle cx="52.1" cy="187.9" r="6.5" fill="var(--peach-cream)" stroke="var(--sky-blue)" stroke-width="1.5" />
+  </svg>
+
+  <!-- 左上角：遠景柔霧摩天輪 -->
+  <svg class="ferris-wheel-bg-left" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+    <circle cx="120" cy="120" r="92" stroke="var(--mint-sage)" stroke-width="1.8" />
+    <circle cx="120" cy="120" r="68" stroke="var(--sky-blue)" stroke-width="1.3" stroke-dasharray="5 5" />
+    <circle cx="120" cy="120" r="14" fill="var(--mint-sage)" opacity="0.55" />
+    <g stroke="var(--mint-sage)" stroke-width="1.3" stroke-linecap="round">
+      <line x1="120" y1="28" x2="120" y2="212" />
+      <line x1="28" y1="120" x2="212" y2="120" />
+      <line x1="55" y1="55" x2="185" y2="185" />
+      <line x1="185" y1="55" x2="55" y2="185" />
+    </g>
+  </svg>
+
+  <!-- 漂浮軟雲朵（左、右各一） -->
+  <svg class="floating-cloud cloud-left" viewBox="0 0 110 52" fill="none" aria-hidden="true">
+    <path d="M26 44h58a15 15 0 0 0 2-29.8A21 21 0 0 0 45 16a17 17 0 0 0-19 28z" fill="var(--pure-white)" />
+  </svg>
+  <svg class="floating-cloud cloud-right" viewBox="0 0 110 52" fill="none" aria-hidden="true">
+    <path d="M26 44h58a15 15 0 0 0 2-29.8A21 21 0 0 0 45 16a17 17 0 0 0-19 28z" fill="var(--pure-white)" />
+  </svg>
+
+  <!-- 閃爍漂浮星點（三顆） -->
+  <svg class="pastel-sparkle sparkle-1" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2C12.6 8.2 15.8 11.4 22 12C15.8 12.6 12.6 15.8 12 22C11.4 15.8 8.2 12.6 2 12C8.2 11.4 11.4 8.2 12 2Z" fill="var(--sky-blue)"/>
+  </svg>
+  <svg class="pastel-sparkle sparkle-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 2C12.6 8.2 15.8 11.4 22 12C15.8 12.6 12.6 15.8 12 22C11.4 15.8 8.2 12.6 2 12C8.2 11.4 11.4 8.2 12 2Z" fill="var(--dusty-rose)"/>
+  </svg>
+  <svg class="pastel-sparkle sparkle-3" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="5" fill="var(--mint-sage)"/>
+    <circle cx="12" cy="12" r="9" stroke="var(--mint-sage)" stroke-width="1.5" stroke-dasharray="2 3"/>
+  </svg>
+
+  <!-- =========================================
+       區塊 3：主遊樂園個人介紹卡片
+       ========================================= -->
+  <main class="park-card">
+    <!-- 頂部：12 等分精準圓潤波浪遮陽棚 -->
+    <div class="park-awning-wrap" aria-hidden="true">
+      <svg class="park-awning-svg" viewBox="0 0 720 28" preserveAspectRatio="none">
+        <path class="awning-stripe-a" d="M0,0 H60 V17 A30,11 0 0,1 0,17 Z M120,0 H180 V17 A30,11 0 0,1 120,17 Z M240,0 H300 V17 A30,11 0 0,1 240,17 Z M360,0 H420 V17 A30,11 0 0,1 360,17 Z M480,0 H540 V17 A30,11 0 0,1 480,17 Z M600,0 H660 V17 A30,11 0 0,1 600,17 Z" />
+        <path class="awning-stripe-b" d="M60,0 H120 V17 A30,11 0 0,1 60,17 Z M180,0 H240 V17 A30,11 0 0,1 180,17 Z M300,0 H360 V17 A30,11 0 0,1 300,17 Z M420,0 H480 V17 A30,11 0 0,1 420,17 Z M540,0 H600 V17 A30,11 0 0,1 540,17 Z M660,0 H720 V17 A30,11 0 0,1 660,17 Z" />
+        <path class="awning-trim" d="M0,17 A30,11 0 0,0 60,17 A30,11 0 0,0 120,17 A30,11 0 0,0 180,17 A30,11 0 0,0 240,17 A30,11 0 0,0 300,17 A30,11 0 0,0 360,17 A30,11 0 0,0 420,17 A30,11 0 0,0 480,17 A30,11 0 0,0 540,17 A30,11 0 0,0 600,17 A30,11 0 0,0 660,17 A30,11 0 0,0 720,17" fill="none" stroke-width="2" />
+      </svg>
+    </div>
+
+    <!-- 頂部：極簡遊園票根虛線飾條（點擊三顆星芒可切換日夜燈光） -->
+    <div class="ticket-header-strip">
+      <span class="ticket-strip-line" aria-hidden="true"></span>
+      <button type="button" class="secret-star-trigger" data-lights-egg aria-label="切換日夜燈光">
+        <span class="strip-star-1">✦</span>
+        <span class="strip-star-2">✦</span>
+        <span class="strip-star-3">✦</span>
+      </button>
+      <span class="ticket-strip-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="card-body">
+      <!-- 子區塊 A：16:9 寬螢幕紀念照主圖（日間圖片 ↔ 關燈圖片無縫交叉淡入） -->
+      <section class="hero-frame-wrapper">
+        <div class="hero-aspect-16-9">
+          <!-- 圖層 A：日間模式主圖（請將 src 替換為你的日間圖片路徑或網址） -->
+          <div class="hero-layer hero-day-layer">
+            <img
+              src="01.jpg"
+              alt="主圖"
+            >
+          </div>
+
+          <!-- 圖層 B：關燈模式主圖（請將 src 替換為你的關燈／夜間圖片路徑或網址） -->
+          <div class="hero-layer hero-night-layer">
+            <img
+              src="02.jpg"
+              alt="主圖"
+            >
+          </div>
+
+          <!-- 右下角繪師標註膠囊 -->
+          <span class="artist-credit-pill">
+            <span class="credit-lantern-dot" aria-hidden="true"></span>
+            <span id="artistCreditText">ⓒ 叁拾貮門</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 子區塊 B：單一全幅修長票券按鈕列（「✦ 坑單 →」） -->
+      <div class="single-ticket-row">
+        <button type="button" class="fastpass-btn" id="openFavBtn">
+          <span class="ticket-sheen" aria-hidden="true"></span>
+          <span class="ticket-label-group">
+            <span class="btn-star">✦</span>
+            <span>作品清單</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 子區塊 C：雙欄個人資訊區（左欄：關於我 / 右欄：交友須知） -->
+      <div class="info-columns">
+        <!-- 左欄：關於我 -->
+        <section class="pastel-panel">
+          <div>
+            <div class="section-pill">✦ 關於我</div>
+
+            <div class="about-copy">
+              <p class="about-hello">✦ 早安午安晚安，這裡是言/Yan！</p>
+              <p>自取隨意。版面構成多是委託圖和日常生活<br>主圖是板上最常看到的設定，偶爾可能會說點設定</p>
+            </div>
+
+            
+
+          <!-- 底部虛線分隔個人小備註 -->
+          <div class="personal-note-plain">
+            經常性低浮，如果很需要雙向可能不適合認識 ✦
+          </div>
+        </section>
+
+        <!-- 右欄：交友須知 -->
+        <section class="pastel-panel rules-panel">
+          <div class="section-pill">✦ 交友須知</div>
+          <div class="rules-copy">
+            <div class="sub-rule-heading">✦ 可能雷到你的地方</div>
+            <div class="rule-row"><span class="rule-bullet mint">✦</span><span>情緒太激動容易打髒話。</span></div>
+            <div class="rule-row"><span class="rule-bullet mint">✦</span><span>說話會加很多emoji和顏文字。</span></div>
+            <div class="rule-row"><span class="rule-bullet mint">✦</span><span>發圖可能不太回留言或者放置一段時間才回。</span></div>
+
+            <div class="sub-rule-heading avoid">✕ 我的雷點</div>
+            <div class="rule-row"><span class="rule-bullet pink">✕</span><span>未經許可擅自轉載或二次修改創作圖文。</span></div>
+            <div class="rule-row"><span class="rule-bullet pink">✕</span><span>沒禮貌、不尊重或者情勒的人。</span></div>
+            <div class="rule-row"><span class="rule-bullet pink">✕</span><span>對話參雜過多黃色笑話和屎尿屁等。</span></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 子區塊 D：極簡遊樂園三圓點頁尾（點擊同步切換日夜燈光） -->
+      <footer class="park-footer-divider">
+        <button type="button" class="secret-dots-trigger" data-lights-egg aria-label="切換日夜燈光">
+          <span class="footer-dot dot-1"></span>
+          <span class="footer-dot dot-2"></span>
+          <span class="footer-dot dot-3"></span>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- =========================================
+       區塊 4：彈窗「坑單」導覽手冊（搜尋＋分類篩選＋分頁）
+       ========================================= -->
+  <div class="modal-overlay" id="favModal" aria-hidden="true">
+    <div class="park-guidebook" role="dialog" aria-modal="true" aria-labelledby="guideHeading">
+      <div class="guidebook-header">
+        <div>
+          <h2 class="guidebook-title" id="guideHeading">✦ 作品一覽</h2>
+        </div>
+        <button type="button" class="guidebook-close" id="closeFavBtn" title="關閉">✕</button>
+      </div>
+
+      <!-- 搜尋與分類膠囊列 -->
+      <div class="guidebook-searchbar">
+       
+        <div class="filter-chips-row" id="categoryFilters">
+          <button type="button" class="filter-chip active" data-category="ALL">全部</button>
+          <button type="button" class="filter-chip" data-category="動畫">動畫</button>
+          <button type="button" class="filter-chip" data-category="漫畫">漫畫</button>
+          <button type="button" class="filter-chip" data-category="書籍">書籍</button>
+          <button type="button" class="filter-chip" data-category="遊戲">遊戲</button>
+          <button type="button" class="filter-chip" data-category="其他">其他</button>
+
+        </div>
+      </div>
+
+      <!-- 作品列表舞台 -->
+      <div class="tickets-stage">
+        <div class="works-list" id="favList">
+          <!-- 由 JS 動態生成當前分頁作品 -->
+        </div>
+      </div>
+
+      <!-- 分頁切換控制器 -->
+      <div class="guidebook-footer">
+        <button type="button" class="nav-page-btn" id="prevPageBtn">← 上一頁</button>
+        <span id="pageStatus">1 / 1</span>
+        <button type="button" class="nav-page-btn" id="nextPageBtn">下一頁 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       區塊 5：互動腳本（粒子特效、日夜切換、坑單篩選與分頁）
+       ========================================= -->
+  <script>
+    // 1. 粉彩 / 暖復古黑紅黃粒子特效
+    function spawnThemeConfetti(x, y, count = 14) {
+      const isLightsOff = document.body.classList.contains("lights-off");
+      const colors = isLightsOff
+        ? ["#AE3737", "#E54932", "#F9C36E", "#FCEFD5"]
+        : ["#84BFD1", "#B3DDD1", "#F9E4D9", "#E8A8AE"];
+
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "pastel-confetti";
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        if (isLightsOff) {
+          dot.style.boxShadow = `0 0 6px ${colors[i % colors.length]}`;
+        }
+        document.body.appendChild(dot);
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = 32 + Math.random() * 52;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 10;
+
+        const anim = dot.animate(
+          [
+            { transform: "translate(0, 0) scale(1.08)", opacity: 1 },
+            { transform: `translate(${tx}px, ${ty}px) scale(0.22)`, opacity: 0 }
+          ],
+          { duration: 540 + Math.random() * 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        anim.onfinish = () => dot.remove();
+      }
+    }
+
+    // 2. 熱氣球按鈕 & 隱藏星芒／三圓點 同步切換關燈模式
+    const paradeBalloonInner = document.getElementById("paradeBalloonInner");
+    const lightsEggTriggers = document.querySelectorAll("[data-lights-egg]");
+
+    function toggleLightsMode(e) {
+      document.body.classList.toggle("lights-off");
+
+      if (paradeBalloonInner) {
+        paradeBalloonInner.classList.remove("bouncing");
+        void paradeBalloonInner.offsetWidth;
+        paradeBalloonInner.classList.add("bouncing");
+      }
+
+      if (e && e.currentTarget) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnThemeConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+      }
+    }
+
+    lightsEggTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", toggleLightsMode);
+    });
+
+    // 進場熱氣球巡遊沿途微光軌跡
+    window.addEventListener("DOMContentLoaded", () => {
+      const paradeBalloon = document.getElementById("paradeBalloon");
+      if (!paradeBalloon) return;
+
+      const trailTimestamps = [650, 1400, 2250, 3150];
+      trailTimestamps.forEach((delay) => {
+        setTimeout(() => {
+          const rect = paradeBalloon.getBoundingClientRect();
+          if (rect.width > 0) {
+            spawnThemeConfetti(rect.left + rect.width * 0.45, rect.top + rect.height * 0.65, 4);
+          }
+        }, delay);
+      });
+    });
+
+    // 3. 「坑單」導覽手冊彈窗：資料、分類篩選、搜尋與分頁
+    const fandomWorks = [
+      { title: "Fate", category: "動畫"},
+      { title: "蟲師", category: "動畫" },
+      { title: "排球少年", category: "動畫" },
+      { title: "黑影之夜", category: "漫畫" },
+      { title: "躍動青春", category: "動畫" },
+      { title: "進擊的巨人", category: "動畫" },
+      { title: "反叛的魯路修", category: "動畫" },
+      { title: "命運石之門", category: "動畫" },
+      { title: "相反的你和我", category: "動畫" },
+      { title: "戀愛生存戰", category: "漫畫" },
+      { title: "青蘋果樂園", category: "漫畫" },
+      { title: "初戀補習班", category: "漫畫" },
+      { title: "去見媽咪的路上", category: "漫畫" },
+      { title: "無頭騎士異聞錄", category: "動畫" },
+      { title: "地縛少年花子君", category: "動畫" },
+      { title: "ACCA13區監察官", category: "動畫" },
+      { title: "櫻蘭高校男子公關部", category: "漫畫" },
+      { title: "Re:從零開始的異世界生活", category: "動畫" },
+      { title: "織女", category: "書籍" },
+      { title: "酒與槍", category: "書籍" },
+      { title: "小市民", category: "書籍" },
+      { title: "案簿錄", category: "書籍" },
+      { title: "沈月之鑰", category: "書籍" },
+      { title: "神使繪卷", category: "書籍" },
+      { title: "特殊傳說", category: "書籍" },
+      { title: "A3!", category: "遊戲" },
+      { title: "TokyoDebunker", category: "遊戲" },
+      { title: "Livly Island", category: "遊戲" },
+      { title: "口袋可可雙子物語", category: "遊戲" },
+      { title: "私立超能力高校", category: "其他" },
+      { title: "Hundred note", category: "其他" },
+      { title: "STRANGE EDEN", category: "其他" },
+    ];
+
+    const favModal = document.getElementById("favModal");
+    const openFavBtn = document.getElementById("openFavBtn");
+    const closeFavBtn = document.getElementById("closeFavBtn");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilters = document.getElementById("categoryFilters");
+    const favList = document.getElementById("favList");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const pageStatus = document.getElementById("pageStatus");
+
+    let currentCategory = "ALL";
+    let currentKeyword = "";
+    let currentPage = 1;
+    const itemsPerPage = 8;
+
+    function renderFandomList() {
+      if (!favList) return;
+
+      const filtered = fandomWorks.filter((item) => {
+        const matchCat = currentCategory === "ALL" || item.category === currentCategory;
+        const kw = currentKeyword.trim().toLowerCase();
+        const matchKw =
+          !kw ||
+          item.title.toLowerCase().includes(kw) ||
+          item.category.toLowerCase().includes(kw);
+        return matchCat && matchKw;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * itemsPerPage;
+      const pageItems = filtered.slice(startIdx, startIdx + itemsPerPage);
+
+      if (pageItems.length === 0) {
+        favList.innerHTML = `<div class="empty-notice">✦ 找不到符合「${currentKeyword}」的作品紀錄</div>`;
+      } else {
+        favList.innerHTML = pageItems
+          .map((item) => {
+            const badgeClass =
+              item.tagStyle === "pink"
+                ? "work-badge pink-tag"
+                : item.tagStyle === "blue"
+                ? "work-badge blue-tag"
+                : "work-badge";
+            return `
+              <div class="work-row">
+                <div class="work-main">
+                  <div class="work-title">${item.title}</div>
+                </div>
+                <span class="${badgeClass}">${item.category}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      if (pageStatus) pageStatus.textContent = `${currentPage} / ${totalPages}`;
+      if (prevPageBtn) prevPageBtn.disabled = currentPage <= 1;
+      if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
+    }
+
+    function openFavModal(e) {
+      if (!favModal) return;
+      if (e && e.currentTarget) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnThemeConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+      }
+      renderFandomList();
+      favModal.classList.add("active");
+      favModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeFavModal() {
+      if (!favModal) return;
+      favModal.classList.remove("active");
+      favModal.setAttribute("aria-hidden", "true");
+    }
+
+    if (openFavBtn) openFavBtn.addEventListener("click", openFavModal);
+    if (closeFavBtn) closeFavBtn.addEventListener("click", closeFavModal);
+
+    if (favModal) {
+      favModal.addEventListener("click", (e) => {
+        if (e.target === favModal) closeFavModal();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && favModal && favModal.classList.contains("active")) {
+        closeFavModal();
+      }
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        currentKeyword = e.target.value;
+        currentPage = 1;
+        renderFandomList();
+      });
+    }
+
+    if (categoryFilters) {
+      categoryFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-chip");
+        if (!btn) return;
+        categoryFilters.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category || "ALL";
+        currentPage = 1;
+        renderFandomList();
+      });
+    }
+
+    if (prevPageBtn) {
+      prevPageBtn.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderFandomList();
+        }
+      });
+    }
+
+    if (nextPageBtn) {
+      nextPageBtn.addEventListener("click", () => {
+        currentPage++;
+        renderFandomList();
+      });
+    }
+
+    renderFandomList();
+  </script>
+</body>
+</html>
